@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QuickShop Online Marketplace</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background: #f5f0ff;
+            color: #302044;
+        }
+
+        header {
+            background: linear-gradient(135deg, #4c1d95, #a855f7);
+            color: white;
+            text-align: center;
+            padding: 25px;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1100px;
+            margin: 25px auto;
+        }
+
+        h2 {
+            color: #6b21a8;
+        }
+
+        button {
+            background: #7e22ce;
+            color: white;
+            border: none;
+            padding: 12px 18px;
+            margin: 5px;
+            cursor: pointer;
+            border-radius: 7px;
+        }
+
+        button:hover {
+            background: #581c87;
+        }
+
+        #message {
+            padding: 12px;
+            margin: 15px 0;
+            background: #ede9fe;
+            border-radius: 7px;
+            font-weight: bold;
+        }
+
+        .products {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 22px;
+        }
+
+        .card {
+            background: white;
+            padding: 18px;
+            border-radius: 14px;
+            box-shadow: 0 4px 15px #d8c6f0;
+            text-align: center;
+            border: 1px solid #e9d5ff;
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card img {
+            width: 100%;
+            height: 160px;
+            object-fit: contain;
+        }
+
+        .card h3 {
+            font-size: 17px;
+            color: #581c87;
+        }
+
+        .price {
+            color: #7e22ce;
+            font-size: 23px;
+            font-weight: bold;
+        }
+
+        .category {
+            color: #6b7280;
+            font-size: 14px;
+        }
+
+        form {
+            background: white;
+            padding: 22px;
+            margin-top: 30px;
+            border-radius: 14px;
+            box-shadow: 0 4px 15px #d8c6f0;
+        }
+
+        input {
+            display: block;
+            width: 100%;
+            padding: 12px;
+            margin: 12px 0;
+            border: 1px solid #c4b5fd;
+            border-radius: 7px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 18px;
+            background: #4c1d95;
+            color: white;
+            margin-top: 35px;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                width: 92%;
+            }
+
+            header h1 {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>💜 QuickShop Online Marketplace</h1>
+    <p>REST API Integration and JSON Data Exchange</p>
+</header>
+
+<div class="container">
+
+    <h2>🛍️ Our Products</h2>
+
+    <button onclick="getProducts()">GET All Products</button>
+    <button onclick="getSingleProduct()">GET Single Product</button>
+
+    <div id="message">Loading products...</div>
+
+    <div class="products" id="products"></div>
+
+    <form id="productForm">
+        <h2>➕ Add a New Product</h2>
+
+        <input type="text" id="name"
+               placeholder="Enter product name" required>
+
+        <input type="number" id="price"
+               placeholder="Enter price in rupees (minimum ₹101)"
+               min="101" step="1" required>
+
+        <button type="submit">Add Product (POST)</button>
+    </form>
+
+</div>
+
+<footer>
+    <p>QuickShop | ITUS102_WTF | Practical CO5</p>
+</footer>
+
+<script>
+    const API = "https://fakestoreapi.com/products";
+
+    // Every displayed product costs at least ₹150
+    function getRupeePrice(price) {
+        return Math.max(150, Math.round(Number(price) * 100));
+    }
+
+    // Format price in Indian Rupees
+    function formatPrice(price) {
+        return new Intl.NumberFormat("en-IN", {
+            style: "currency",
+            currency: "INR",
+            maximumFractionDigits: 0
+        }).format(price);
+    }
+
+    // Display success and error messages
+    function showMessage(message, color) {
+        const box = document.getElementById("message");
+        box.textContent = message;
+        box.style.color = color;
+    }
+
+    // Display products dynamically
+    function displayProducts(data) {
+        const container = document.getElementById("products");
+        container.innerHTML = "";
+
+        if (!Array.isArray(data)) {
+            data = [data];
+        }
+
+        if (data.length === 0) {
+            showMessage("No products found.", "#b45309");
+            return;
+        }
+
+        data.forEach(function(product) {
+            const card = document.createElement("div");
+            card.className = "card";
+
+            const image = document.createElement("img");
+            image.src = product.image || "";
+            image.alt = product.title || "Product";
+
+            image.onerror = function() {
+                this.style.display = "none";
+            };
+
+            const title = document.createElement("h3");
+            title.textContent =
+                product.title || product.name || "Product";
+
+            const price = document.createElement("p");
+            price.className = "price";
+
+            // Use entered INR price or increase API sample prices
+            const finalPrice = product.priceInRupees !== undefined
+                ? Math.max(150, Number(product.priceInRupees))
+                : getRupeePrice(product.price);
+
+            price.textContent = formatPrice(finalPrice);
+
+            const category = document.createElement("p");
+            category.className = "category";
+            category.textContent =
+                "Category: " + (product.category || "General");
+
+            card.appendChild(image);
+            card.appendChild(title);
+            card.appendChild(price);
+            card.appendChild(category);
+
+            container.appendChild(card);
+        });
+
+        showMessage("Products loaded successfully!", "#15803d");
+    }
+
+    // GET: Retrieve all products
+    async function getProducts() {
+        showMessage("Loading products...", "#6b21a8");
+
+        try {
+            const response = await fetch(API);
+
+            if (!response.ok) {
+                throw new Error("HTTP Error: " + response.status);
+            }
+
+            const data = await response.json();
+
+            if (!Array.isArray(data)) {
+                throw new Error("Invalid product data.");
+            }
+
+            displayProducts(data);
+
+        } catch (error) {
+            showMessage(
+                "Failed to load products. Check your internet connection.",
+                "#dc2626"
+            );
+            console.error(error);
+        }
+    }
+
+    // GET: Retrieve one product
+    async function getSingleProduct() {
+        showMessage("Loading product...", "#6b21a8");
+
+        try {
+            const response = await fetch(API + "/1");
+
+            if (!response.ok) {
+                throw new Error("HTTP Error: " + response.status);
+            }
+
+            const data = await response.json();
+
+            if (!data || typeof data.price !== "number") {
+                throw new Error("Invalid product response.");
+            }
+
+            displayProducts(data);
+
+        } catch (error) {
+            showMessage("Unable to load the product.", "#dc2626");
+            console.error(error);
+        }
+    }
+
+    // POST: Send new product in JSON format
+    document.getElementById("productForm")
+        .addEventListener("submit", async function(event) {
+
+        event.preventDefault();
+
+        const productName =
+            document.getElementById("name").value.trim();
+
+        const productPrice =
+            Number(document.getElementById("price").value);
+
+        if (!productName || !Number.isFinite(productPrice) ||
+            productPrice < 101) {
+            showMessage(
+                "Enter a product name and price above ₹100.",
+                "#dc2626"
+            );
+            return;
+        }
+
+        const product = {
+            title: productName,
+            price: productPrice,
+            description: "Product added through QuickShop",
+            image: "",
+            category: "general"
+        };
+
+        showMessage("Sending product data...", "#6b21a8");
+
+        try {
+            const response = await fetch(API, {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify(product)
+            });
+
+            if (!response.ok) {
+                throw new Error("HTTP Error: " + response.status);
+            }
+
+            const result = await response.json();
+
+            showMessage(
+                "Product added successfully! ID: " + result.id,
+                "#15803d"
+            );
+
+            console.log("JSON sent:", product);
+            console.log("API response:", result);
+
+            // Display the submitted product locally
+            displayProducts({
+                title: product.title,
+                price: product.price,
+                priceInRupees: product.price,
+                category: product.category,
+                image: ""
+            });
+
+            document.getElementById("productForm").reset();
+
+        } catch (error) {
+            showMessage("Failed to add product. Please try again.", "#dc2626");
+            console.error(error);
+        }
+    });
+
+    // Load products when the page opens
+    getProducts();
+</script>
+
+</body>
+</html>

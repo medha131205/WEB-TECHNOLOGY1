@@ -1,0 +1,20 @@
+.high {
+  border-left: 4px solid #d93025;
+}
+
+.medium {
+  border-left: 4px solid #f29900;
+}
+
+.low {
+  border-left: 4px solid #1e8e3e;
+}
+
+.done {
+  text-decoration: line-through;
+  opacity: 0.65;
+}
+
+.highlight {
+  background-color: #f1f3f4;
+}

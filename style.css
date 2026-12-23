@@ -1,0 +1,730 @@
+style.css
+/* =====================================================
+   CHARUSAT COMPUTER ENGINEERING
+   RESPONSIVE CSS3 WEBSITE
+   ===================================================== */
+
+
+/* =====================================================
+   1. CSS RESET
+   ===================================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+/* =====================================================
+   2. ROOT VARIABLES
+   ===================================================== */
+
+:root {
+    --primary: #174ea6;
+    --dark: #0b2d5c;
+    --secondary: #f4a62a;
+    --white: #ffffff;
+    --light: #f4f7fb;
+    --text: #222222;
+    --gray: #666666;
+    --border: #dddddd;
+}
+
+
+/* =====================================================
+   3. GENERAL STYLING
+   ===================================================== */
+
+/* Element selector */
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    color: var(--text);
+    line-height: 1.6;
+    background-color: var(--white);
+}
+
+/* Inheritance:
+   child elements inherit font-family and text color
+   from body unless overridden. */
+
+h1,
+h2,
+h3 {
+    line-height: 1.2;
+}
+
+p {
+    color: var(--gray);
+}
+
+a {
+    text-decoration: none;
+}
+
+
+/* Common container */
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: auto;
+}
+
+
+/* =====================================================
+   4. HEADER
+   ===================================================== */
+
+#header {
+    background-color: var(--white);
+    border-bottom: 1px solid var(--border);
+
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+
+/* Flexbox */
+.header-content {
+    min-height: 80px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    gap: 30px;
+}
+
+
+/* Class selector */
+.logo h1 {
+    color: var(--primary);
+    font-size: 25px;
+}
+
+.logo p {
+    font-size: 12px;
+}
+
+
+/* =====================================================
+   5. NAVIGATION - FLEXBOX
+   ===================================================== */
+
+.nav-menu {
+    list-style: none;
+
+    display: flex;
+    align-items: center;
+
+    gap: 10px;
+}
+
+.nav-menu a {
+    color: var(--primary);
+    font-weight: bold;
+
+    padding: 10px 15px;
+    border-radius: 5px;
+
+    transition: 0.3s;
+}
+
+
+/* Pseudo-class selector */
+.nav-menu a:hover {
+    background-color: var(--primary);
+    color: var(--white);
+}
+
+
+/* =====================================================
+   6. HERO SECTION
+   ===================================================== */
+
+.hero {
+    min-height: 500px;
+
+    background:
+        linear-gradient(
+            rgba(11, 45, 92, 0.92),
+            rgba(23, 78, 166, 0.92)
+        );
+
+    color: white;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    text-align: center;
+    padding: 60px 20px;
+}
+
+
+.hero-content {
+    max-width: 800px;
+}
+
+.subtitle {
+    color: var(--secondary);
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.hero h2 {
+    color: var(--white);
+    font-size: 55px;
+    margin: 15px 0;
+}
+
+.hero p {
+    color: #eeeeee;
+    font-size: 18px;
+    margin-bottom: 30px;
+}
+
+
+/* Button */
+.button {
+    display: inline-block;
+
+    padding: 13px 25px;
+
+    background-color: var(--secondary);
+    color: #111111;
+
+    border: 2px solid var(--secondary);
+    border-radius: 5px;
+
+    font-weight: bold;
+
+    transition: 0.3s;
+}
+
+.button:hover {
+    background-color: transparent;
+    color: var(--white);
+}
+
+
+/* =====================================================
+   7. COMMON SECTIONS
+   ===================================================== */
+
+.section {
+    padding: 80px 0;
+}
+
+.light {
+    background-color: var(--light);
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.section-heading p {
+    color: var(--secondary);
+    font-size: 14px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.section-heading h2 {
+    color: var(--dark);
+    font-size: 36px;
+    margin-top: 5px;
+}
+
+
+/* =====================================================
+   8. ABOUT - CSS GRID
+   ===================================================== */
+
+.about-grid {
+
+    /* CSS Grid */
+    display: grid;
+
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 25px;
+}
+
+
+.card {
+    background-color: var(--white);
+
+    padding: 30px;
+
+    border: 1px solid var(--border);
+    border-radius: 10px;
+
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+
+    transition: 0.3s;
+}
+
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+
+.card h3 {
+    color: var(--primary);
+    margin-bottom: 10px;
+}
+
+
+/*
+   Specificity demonstration:
+
+   #about .special-card has greater specificity
+   than .special-card.
+*/
+
+#about .special-card {
+    border-top: 5px solid var(--secondary);
+}
+
+
+/* =====================================================
+   9. PROGRAMS - CSS GRID
+   ===================================================== */
+
+.program-grid {
+
+    display: grid;
+
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 30px;
+}
+
+
+.program-card {
+    background-color: var(--white);
+
+    padding: 30px;
+
+    border: 1px solid var(--border);
+    border-radius: 10px;
+
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+
+    transition: 0.3s;
+}
+
+
+.program-card:hover {
+    transform: translateY(-8px);
+}
+
+
+.icon {
+    width: 65px;
+    height: 65px;
+
+    background-color: var(--primary);
+    color: var(--white);
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    border-radius: 10px;
+
+    font-weight: bold;
+
+    margin-bottom: 20px;
+}
+
+
+.program-card h3 {
+    color: var(--dark);
+    margin-bottom: 12px;
+}
+
+
+.program-card a {
+    display: inline-block;
+
+    margin-top: 20px;
+
+    color: var(--primary);
+    font-weight: bold;
+}
+
+
+.program-card a:hover {
+    color: var(--secondary);
+}
+
+
+/* =====================================================
+   10. FACILITIES - CSS GRID
+   ===================================================== */
+
+.facility-grid {
+
+    display: grid;
+
+    grid-template-columns: repeat(4, 1fr);
+
+    gap: 20px;
+}
+
+
+.facility {
+    text-align: center;
+
+    padding: 30px 20px;
+
+    background-color: var(--white);
+
+    border: 1px solid var(--border);
+
+    border-radius: 10px;
+}
+
+
+.facility span {
+    display: block;
+
+    font-size: 35px;
+
+    margin-bottom: 10px;
+}
+
+
+.facility h3 {
+    color: var(--primary);
+
+    margin-bottom: 8px;
+}
+
+
+/* =====================================================
+   11. FACULTY - CSS GRID
+   ===================================================== */
+
+.faculty-grid {
+
+    display: grid;
+
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 25px;
+}
+
+
+.faculty-card {
+    text-align: center;
+
+    padding: 30px;
+
+    background-color: var(--white);
+
+    border: 1px solid var(--border);
+
+    border-radius: 10px;
+
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+}
+
+
+.avatar {
+    width: 80px;
+    height: 80px;
+
+    margin: 0 auto 15px;
+
+    border-radius: 50%;
+
+    background-color: var(--primary);
+    color: var(--white);
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    font-weight: bold;
+    font-size: 20px;
+}
+
+
+.faculty-card h3 {
+    color: var(--dark);
+}
+
+
+.faculty-card p {
+    color: var(--secondary);
+    font-weight: bold;
+}
+
+
+/* =====================================================
+   12. CONTACT
+   ===================================================== */
+
+.contact {
+    padding: 70px 0;
+
+    text-align: center;
+
+    background-color: var(--dark);
+    color: var(--white);
+}
+
+
+.contact > .container > p:first-child {
+    color: var(--secondary);
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+
+.contact h2 {
+    color: var(--white);
+    margin: 10px 0;
+}
+
+
+.contact p {
+    color: #dddddd;
+}
+
+
+.contact-info {
+
+    margin-top: 25px;
+
+    display: flex;
+    justify-content: center;
+
+    gap: 30px;
+
+    flex-wrap: wrap;
+
+    color: var(--white);
+}
+
+
+/* =====================================================
+   13. FOOTER
+   ===================================================== */
+
+footer {
+    background-color: #061d3d;
+
+    color: var(--white);
+
+    text-align: center;
+
+    padding: 25px;
+}
+
+
+footer p {
+    color: #dddddd;
+    font-size: 14px;
+}
+
+
+/* =====================================================
+   14. TABLET MEDIA QUERY
+   ===================================================== */
+
+/*
+   Tablet:
+   Screen width 601px - 900px
+*/
+
+@media screen and (max-width: 900px) {
+
+    .header-content {
+        flex-direction: column;
+
+        padding: 15px 0;
+    }
+
+
+    .nav-menu {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+
+    /* 3 columns become 2 columns */
+
+    .about-grid,
+    .program-grid,
+    .faculty-grid {
+
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+
+    .facility-grid {
+
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+
+    .hero h2 {
+        font-size: 45px;
+    }
+}
+
+
+/* =====================================================
+   15. MOBILE MEDIA QUERY
+   ===================================================== */
+
+/*
+   Mobile:
+   Screen width below 600px
+*/
+
+@media screen and (max-width: 600px) {
+
+    .container {
+        width: 92%;
+    }
+
+
+    /* Header */
+
+    .header-content {
+        gap: 15px;
+    }
+
+
+    .logo {
+        text-align: center;
+    }
+
+
+    .logo h1 {
+        font-size: 21px;
+    }
+
+
+    /* Navigation */
+
+    .nav-menu {
+        display: grid;
+
+        grid-template-columns: repeat(2, 1fr);
+
+        width: 100%;
+
+        gap: 5px;
+    }
+
+
+    .nav-menu a {
+        display: block;
+
+        text-align: center;
+
+        padding: 8px;
+
+        font-size: 14px;
+    }
+
+
+    /* Hero */
+
+    .hero {
+        min-height: 420px;
+
+        padding: 50px 20px;
+    }
+
+
+    .hero h2 {
+        font-size: 34px;
+    }
+
+
+    .hero p {
+        font-size: 16px;
+    }
+
+
+    /* Sections */
+
+    .section {
+        padding: 55px 0;
+    }
+
+
+    .section-heading {
+        margin-bottom: 30px;
+    }
+
+
+    .section-heading h2 {
+        font-size: 30px;
+    }
+
+
+    /* One column layout */
+
+    .about-grid,
+    .program-grid,
+    .facility-grid,
+    .faculty-grid {
+
+        grid-template-columns: 1fr;
+    }
+
+
+    /* Contact */
+
+    .contact {
+        padding: 55px 20px;
+    }
+
+
+    .contact-info {
+        flex-direction: column;
+
+        gap: 10px;
+    }
+
+}
+
+
+/* =====================================================
+   16. SMALL MOBILE MEDIA QUERY
+   ===================================================== */
+
+@media screen and (max-width: 400px) {
+
+    .hero h2 {
+        font-size: 29px;
+    }
+
+
+    .nav-menu {
+        grid-template-columns: 1fr;
+    }
+
+
+    .button {
+        padding: 10px 18px;
+    }
+
+
+    .section-heading h2 {
+        font-size: 27px;
+    }
+
+}

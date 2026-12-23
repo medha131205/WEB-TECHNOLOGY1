@@ -1,0 +1,65 @@
+body{
+    background-color: cadetblue;
+    color:black;
+    text-align: center;
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+}
+
+container{
+    background-color: blueviolet;
+    color: beige;
+    padding: 10px;
+    margin: auto;
+    border-radius: 15px;
+}
+
+h1{
+    color: darkkhaki;
+}
+
+input{
+    padding: 10px;
+    margin: auto;
+    font-weight:170px;
+}
+
+select{
+    padding: 15px;
+    color: chocolate;
+}
+
+button{
+    padding: 20px;
+    color: lightcoral;
+    background-color: black;
+    cursor: pointer;
+    margin: 0px;
+}
+
+l1{
+    padding-top: 10px;
+    text-align: center;
+    list-style: none;
+    margin:5px;
+    border-radius: 10px;
+}
+
+.high{
+    background-color:lightpink;
+    color: aqua;
+}
+
+.medium{
+    background-color: lightpink;
+    color: aqua;
+}
+
+.low{
+    background-color: lightpink;
+    color: aqua;
+}
+
+.done
+
+
+

@@ -1,0 +1,25 @@
+body{
+    font-family:Arial;
+    padding:20px;
+    background:rgb(133, 198, 242);
+    transition:0.5s;
+}
+
+.dark{
+    background:#8c73e0;
+    color:rgb(40, 0, 41);
+}
+
+button{
+    padding:10px;
+    margin:5px;
+    cursor:pointer;
+}
+
+img{
+    border-radius:10px;
+}
+
+li{
+    padding:8px;
+}

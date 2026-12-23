@@ -1,0 +1,956 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MR Food Zone | Online Food Ordering</title>
+
+    <!-- BOOTSTRAP CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- TAILWIND CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- GOOGLE FONT -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        :root {
+            --orange: #ff6b00;
+            --yellow: #ffc107;
+            --dark: #111111;
+            --card: #1d1d1d;
+        }
+
+        body {
+            margin: 0;
+            background: var(--dark);
+            color: white;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .navbar {
+            background: #080808;
+            border-bottom: 1px solid #333;
+        }
+
+        .navbar-brand {
+            color: var(--orange) !important;
+            font-size: 1.5rem;
+            font-weight: 800;
+        }
+
+        .nav-link {
+            color: white !important;
+        }
+
+        .nav-link:hover {
+            color: var(--yellow) !important;
+        }
+
+        .btn-orange {
+            background: var(--orange);
+            border: none;
+            color: white;
+            padding: 10px 18px;
+            border-radius: 8px;
+            font-weight: 600;
+        }
+
+        .btn-orange:hover {
+            background: #e65f00;
+            color: white;
+        }
+
+        .hero {
+            min-height: 520px;
+            display: flex;
+            align-items: center;
+            background:
+                linear-gradient(90deg, rgba(0,0,0,.92), rgba(0,0,0,.35)),
+                url("https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=1600&q=85")
+                center/cover no-repeat;
+            padding: 70px 0;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            line-height: 1.15;
+            font-weight: 800;
+        }
+
+        .orange-text {
+            color: var(--orange);
+        }
+
+        .section {
+            padding: 65px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            font-weight: 800;
+            margin-bottom: 12px;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: #bdbdbd;
+            margin-bottom: 30px;
+        }
+
+        .offer {
+            background: linear-gradient(120deg, #ff6b00, #ffb000);
+            color: #111;
+            padding: 30px;
+            border-radius: 18px;
+        }
+
+        .category-btn {
+            background: #252525;
+            color: white;
+            border: 1px solid #444;
+            border-radius: 25px;
+            padding: 10px 18px;
+            margin: 5px;
+        }
+
+        .category-btn:hover,
+        .category-btn.active {
+            background: var(--orange);
+            border-color: var(--orange);
+        }
+
+        .food-card {
+            height: 100%;
+            background: var(--card);
+            border: 1px solid #333;
+            border-radius: 15px;
+            overflow: hidden;
+            transition: .25s;
+        }
+
+        .food-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--orange);
+        }
+
+        .food-card img {
+            width: 100%;
+            height: 185px;
+            object-fit: cover;
+        }
+
+        .food-card-body {
+            padding: 17px;
+        }
+
+        .food-description {
+            min-height: 43px;
+            color: #bdbdbd;
+            font-size: .85rem;
+        }
+
+        .price {
+            color: var(--yellow);
+            font-size: 1.15rem;
+            font-weight: 700;
+        }
+
+        .dark-box {
+            background: var(--card);
+            border: 1px solid #333;
+            border-radius: 15px;
+            padding: 24px;
+        }
+
+        .form-control,
+        .form-select {
+            background: #252525;
+            color: white;
+            border: 1px solid #484848;
+            padding: 11px;
+        }
+
+        .form-control:focus,
+        .form-select:focus {
+            background: #252525;
+            color: white;
+            border-color: var(--orange);
+            box-shadow: 0 0 0 .2rem rgba(255,107,0,.2);
+        }
+
+        .form-control::placeholder {
+            color: #aaa;
+        }
+
+        .form-select option {
+            background: #252525;
+            color: white;
+        }
+
+        .cart-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            align-items: center;
+            border-bottom: 1px solid #383838;
+            padding: 12px 0;
+        }
+
+        .quantity-btn {
+            background: #393939;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            width: 28px;
+            height: 28px;
+        }
+
+        .remove-btn {
+            background: none;
+            color: #ff8585;
+            border: none;
+            font-size: .85rem;
+        }
+
+        .total-line {
+            display: flex;
+            justify-content: space-between;
+            margin: 12px 0;
+        }
+
+        .total-final {
+            border-top: 1px solid #444;
+            padding-top: 14px;
+            font-size: 1.2rem;
+            color: var(--yellow);
+            font-weight: 800;
+        }
+
+        .feature-card {
+            height: 100%;
+            background: #1c1c1c;
+            border: 1px solid #333;
+            border-radius: 15px;
+            padding: 25px;
+            text-align: center;
+        }
+
+        .feature-icon {
+            font-size: 2.3rem;
+        }
+
+        .test-table {
+            color: white;
+            vertical-align: middle;
+        }
+
+        .test-table th {
+            background: #292929;
+            color: var(--yellow);
+        }
+
+        .test-table td {
+            background: #1d1d1d;
+            color: white;
+        }
+
+        footer {
+            background: #080808;
+            padding: 28px 0;
+            border-top: 1px solid #333;
+            color: #bbb;
+        }
+
+        .modal-content {
+            background: #1b1b1b;
+            color: white;
+            border: 1px solid #444;
+        }
+
+        .modal-header,
+        .modal-footer {
+            border-color: #383838;
+        }
+
+        .btn-close {
+            filter: invert(1);
+        }
+
+        @media (max-width: 767px) {
+            .hero {
+                text-align: center;
+                min-height: 450px;
+            }
+
+            .hero-buttons {
+                justify-content: center;
+            }
+
+            .section {
+                padding: 45px 0;
+            }
+
+            .food-card img {
+                height: 170px;
+            }
+
+            .offer {
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+<nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+    <div class="container">
+        <a class="navbar-brand" href="#home">🍔 MR Food Zone</a>
+
+        <button class="navbar-toggler" type="button"
+                data-bs-toggle="collapse" data-bs-target="#navbarMenu"
+                aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarMenu">
+            <ul class="navbar-nav ms-auto align-items-lg-center">
+                <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+                <li class="nav-item"><a class="nav-link" href="#categories">Categories</a></li>
+                <li class="nav-item"><a class="nav-link" href="#menu">Menu</a></li>
+                <li class="nav-item"><a class="nav-link" href="#order">Order</a></li>
+                <li class="nav-item"><a class="nav-link" href="#testing">Testing</a></li>
+                <li class="nav-item">
+                    <button class="btn btn-orange m-2"
+                            data-bs-toggle="modal" data-bs-target="#authModal">
+                        Login / Register
+                    </button>
+                </li>
+                <li class="nav-item">
+                    <a href="#order" class="btn btn-outline-warning m-2">
+                        🛒 Cart <span id="cartCount">0</span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!-- HOME / HERO -->
+<section class="hero" id="home">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8">
+                <p class="text-warning fw-bold">FRESH • TASTY • DELICIOUS</p>
+
+                <h1>
+                    Good Food.<br>
+                    <span class="orange-text">Good Mood.</span>
+                </h1>
+
+                <p class="text-light fs-5 mt-3">
+                    Your favourite street food, desserts and cold drinks
+                    are only a few clicks away!
+                </p>
+
+                <div class="d-flex gap-3 flex-wrap hero-buttons mt-4">
+                    <a href="#menu" class="btn btn-orange btn-lg">Explore Menu</a>
+                    <a href="#offer" class="btn btn-outline-light btn-lg">View Offers</a>
+                </div>
+
+                <p class="text-warning fw-semibold mt-4">
+                    ⭐ Great Taste | 🚚 Free Delivery | ❤️ Made with Love
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- SPECIAL OFFER -->
+<section class="section pb-0" id="offer">
+    <div class="container">
+        <div class="offer shadow-lg">
+            <div class="row align-items-center">
+                <div class="col-md-8">
+                    <p class="fw-bold text-uppercase">Special Welcome Offer</p>
+                    <h2 class="display-5 fw-bold">GET 30% OFF!</h2>
+                    <p class="mb-0">On your first order, with free delivery.</p>
+                </div>
+                <div class="col-md-4 text-md-end mt-3">
+                    <a href="#menu" class="btn btn-dark btn-lg">Order Now →</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CATEGORIES -->
+<section class="section" id="categories">
+    <div class="container">
+        <h2 class="section-title">Explore Our <span class="orange-text">Categories</span></h2>
+        <p class="section-subtitle">Find something delicious for every craving.</p>
+
+        <div class="text-center">
+            <button class="category-btn active" onclick="filterFood('All', this)">🍽️ All Items</button>
+            <button class="category-btn" onclick="filterFood('Fast Food', this)">🍔 Fast Food</button>
+            <button class="category-btn" onclick="filterFood('Desserts', this)">🍨 Desserts</button>
+            <button class="category-btn" onclick="filterFood('Cold Drinks', this)">🥤 Cold Drinks</button>
+        </div>
+    </div>
+</section>
+
+<!-- MENU ITEMS -->
+<section class="pb-5" id="menu">
+    <div class="container">
+        <h2 class="section-title">Our <span class="orange-text">Popular Menu</span></h2>
+        <p class="section-subtitle">Choose your favourites and add them to your cart.</p>
+
+        <div class="row g-4" id="foodGrid"></div>
+    </div>
+</section>
+
+<!-- WHY CHOOSE US -->
+<section class="section">
+    <div class="container">
+        <h2 class="section-title">Why Choose <span class="orange-text">Us?</span></h2>
+        <p class="section-subtitle">We make your food experience special.</p>
+
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="feature-card">
+                    <div class="feature-icon">🍳</div>
+                    <h5 class="fw-bold mt-3">Fresh & Tasty</h5>
+                    <p class="text-secondary">Enjoy delicious food prepared with care.</p>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="feature-card">
+                    <div class="feature-icon">🚚</div>
+                    <h5 class="fw-bold mt-3">Free Delivery</h5>
+                    <p class="text-secondary">No delivery fee is added in this demo.</p>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="feature-card">
+                    <div class="feature-icon">💳</div>
+                    <h5 class="fw-bold mt-3">Easy Ordering</h5>
+                    <p class="text-secondary">Review your cart and calculate your total easily.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ORDER SECTION -->
+<section class="section" id="order">
+    <div class="container">
+        <h2 class="section-title">Your <span class="orange-text">Order</span></h2>
+        <p class="section-subtitle">Review your cart and select your order type.</p>
+
+        <div class="row g-4">
+            <div class="col-lg-6">
+                <div class="dark-box h-100">
+                    <h4 class="fw-bold mb-3">🛒 Shopping Cart</h4>
+                    <div id="cartItems">
+                        <p class="text-secondary">Your cart is empty.</p>
+                    </div>
+
+                    <div class="total-line">
+                        <span>Subtotal</span>
+                        <strong id="subtotal">₹0.00</strong>
+                    </div>
+
+                    <div class="total-line text-success">
+                        <span>30% Discount</span>
+                        <strong id="discount">−₹0.00</strong>
+                    </div>
+
+                    <div class="total-line text-success">
+                        <span>Delivery</span>
+                        <strong>FREE</strong>
+                    </div>
+
+                    <div class="total-line total-final">
+                        <span>Total</span>
+                        <span id="grandTotal">₹0.00</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-6">
+                <div class="dark-box">
+                    <h4 class="fw-bold mb-3">📦 Order Details</h4>
+
+                    <form id="orderForm">
+                        <div class="mb-3">
+                            <label class="form-label" for="customerName">Full Name</label>
+                            <input class="form-control" id="customerName"
+                                   placeholder="Enter your name" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label" for="customerPhone">Phone Number</label>
+                            <input class="form-control" id="customerPhone"
+                                   type="tel" pattern="[0-9+\-\s]{10,15}"
+                                   placeholder="Enter phone number" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label" for="orderType">Order Type</label>
+                            <select class="form-select" id="orderType">
+                                <option value="Home Delivery">Home Delivery</option>
+                                <option value="Dine-in">Dine-in</option>
+                            </select>
+                        </div>
+
+                        <div class="mb-3" id="addressGroup">
+                            <label class="form-label" for="customerAddress">Delivery Address</label>
+                            <textarea class="form-control" id="customerAddress"
+                                      rows="3" placeholder="Enter your complete address"
+                                      required></textarea>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label" for="paymentType">Payment Method</label>
+                            <select class="form-select" id="paymentType">
+                                <option>Cash on Delivery</option>
+                                <option>Pay at Counter</option>
+                            </select>
+                        </div>
+
+                        <button type="submit" class="btn btn-orange w-100 btn-lg">
+                            Place Demo Order
+                        </button>
+
+                        <div id="orderMessage" class="mt-3" role="status"></div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- LOGIN / REGISTER -->
+<div class="modal fade" id="authModal" tabindex="-1" aria-labelledby="authTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title fw-bold" id="authTitle">Welcome to MR Food Zone</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"
+                        aria-label="Close"></button>
+            </div>
+
+            <div class="modal-body">
+                <div class="d-flex gap-2 mb-4">
+                    <button type="button" class="btn btn-orange flex-fill"
+                            onclick="setAuthMode('login')">Login</button>
+                    <button type="button" class="btn btn-outline-warning flex-fill"
+                            onclick="setAuthMode('register')">Register</button>
+                </div>
+
+                <form id="authForm">
+                    <div class="mb-3" id="authNameGroup" style="display:none;">
+                        <label class="form-label" for="authName">Full Name</label>
+                        <input class="form-control" id="authName" placeholder="Your name">
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label" for="authEmail">Email Address</label>
+                        <input type="email" class="form-control" id="authEmail"
+                               placeholder="name@example.com" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label" for="authPassword">Password</label>
+                        <input type="password" class="form-control" id="authPassword"
+                               minlength="6" placeholder="At least 6 characters" required>
+                    </div>
+
+                    <button type="submit" class="btn btn-orange w-100" id="authSubmit">
+                        Login
+                    </button>
+                    <p id="authMessage" class="mt-3 mb-0" role="status"></p>
+                </form>
+
+                <small class="text-secondary d-block mt-3">
+                    Demo portal only. Do not use a real password.
+                </small>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- BROWSER COMPATIBILITY TESTING -->
+<section class="section" id="testing">
+    <div class="container">
+        <h2 class="section-title">Browser <span class="orange-text">Compatibility Testing</span></h2>
+        <p class="section-subtitle">
+            Use this checklist to test the website in different browsers and screen sizes.
+        </p>
+
+        <div class="table-responsive">
+            <table class="table table-bordered test-table">
+                <thead>
+                    <tr>
+                        <th>Test</th>
+                        <th>Environment</th>
+                        <th>What to Check</th>
+                        <th>Actual Result</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>1</td>
+                        <td>Chrome desktop</td>
+                        <td>Navigation, menu, cart and forms</td>
+                        <td>Record after testing</td>
+                    </tr>
+                    <tr>
+                        <td>2</td>
+                        <td>Microsoft Edge</td>
+                        <td>Layout, buttons and JavaScript</td>
+                        <td>Record after testing</td>
+                    </tr>
+                    <tr>
+                        <td>3</td>
+                        <td>Mobile — 375 × 667</td>
+                        <td>Navigation, cards and form layout</td>
+                        <td>Record after testing</td>
+                    </tr>
+                    <tr>
+                        <td>4</td>
+                        <td>Tablet — 768 × 1024</td>
+                        <td>Grid layout and scrolling</td>
+                        <td>Record after testing</td>
+                    </tr>
+                    <tr>
+                        <td>5</td>
+                        <td>Desktop — 1366 × 768</td>
+                        <td>Full page layout and images</td>
+                        <td>Record after testing</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="dark-box mt-4">
+            <h5 class="fw-bold text-warning">How to test using DevTools</h5>
+            <ol class="list-decimal ps-4 text-secondary">
+                <li>Open the website in Chrome or Edge.</li>
+                <li>Press F12 to open Developer Tools.</li>
+                <li>Press Ctrl + Shift + M to open the responsive device toolbar.</li>
+                <li>Test mobile, tablet and desktop screen sizes.</li>
+                <li>Check Console for JavaScript errors and Network for failed resources.</li>
+                <li>Repeat the process in the second browser and record the actual results.</li>
+            </ol>
+        </div>
+    </div>
+</section>
+
+<!-- CONTACT -->
+<section class="section" id="contact">
+    <div class="container">
+        <div class="dark-box text-center">
+            <h2 class="fw-bold">Contact <span class="orange-text">MR Food Zone</span></h2>
+            <p class="text-secondary mt-3">Good Food. Good Mood.</p>
+            <p class="mb-1">📍 Local Food Destination</p>
+            <p class="mb-1">📞 +91 98765 43210 (demo number)</p>
+            <p class="mb-0">✉️ mrfoodzone@example.com (demo email)</p>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="text-center">
+    <div class="container">
+        <h5 class="fw-bold text-white">🍔 MR <span class="orange-text">Food Zone</span></h5>
+        <p class="mb-1">Good Food. Good Mood.</p>
+        <p class="small mb-0">© <span id="year"></span> MR Food Zone | Student Project</p>
+    </div>
+</footer>
+
+<!-- BOOTSTRAP JAVASCRIPT -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+    // FOOD MENU
+    const foodItems = [
+        {id:1, name:"French Fries", category:"Fast Food", price:99, description:"Golden and crispy potato fries.", image:"https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=700&q=80"},
+        {id:2, name:"Veg Frankie", category:"Fast Food", price:89, description:"A spicy vegetable roll full of flavour.", image:"https://images.unsplash.com/photo-1626700051175-6818013e1d4f?auto=format&fit=crop&w=700&q=80"},
+        {id:3, name:"Classic Burger", category:"Fast Food", price:149, description:"A delicious burger with fresh vegetables.", image:"https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=700&q=80"},
+        {id:4, name:"Vada Pav", category:"Fast Food", price:45, description:"A favourite Mumbai street-food snack.", image:"Screenshot (81).png"},
+        {id:5, name:"Chocolate Brownie", category:"Desserts", price:100, description:"A rich chocolate dessert.", image:"https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=700&q=80"},
+        {id:6, name:"Vanilla Chocolate Shake", category:"Desserts", price:150, description:"Creamy and refreshing shake.", image:"https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=700&q=80"},
+        {id:7, name:"Chocolate Milkshake", category:"Desserts", price:129, description:"A chilled chocolate milkshake.", image:"https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&w=700&q=80"},
+        {id:8, name:"Gulab Jamun", category:"Desserts", price:69, description:"A classic Indian sweet treat.", image:"Screenshot (82).png"},
+        {id:9, name:"Sprite", category:"Cold Drinks", price:40, description:"A chilled lemon-lime soft drink.", image:"https://images.unsplash.com/photo-1625772299848-391b6a87d7b3?auto=format&fit=crop&w=700&q=80"},
+        {id:10, name:"Mountain Dew", category:"Cold Drinks", price:45, description:"A refreshing citrus soft drink.", image:"https://images.unsplash.com/photo-1544145945-f90425340c7e?auto=format&fit=crop&w=700&q=80"},
+        {id:11, name:"Coca-Cola", category:"Cold Drinks", price:40, description:"A classic chilled cola.", image:"https://images.unsplash.com/photo-1554866585-cd94860890b7?auto=format&fit=crop&w=700&q=80"},
+        {id:12, name:"Fanta", category:"Cold Drinks", price:40, description:"A fruity orange soft drink.", image:"https://images.unsplash.com/photo-1624517452488-04869289c4ca?auto=format&fit=crop&w=700&q=80"},
+        {id:13, name:"Juice", category:"Cold Drinks", price:45, description:"A sweet mango-flavoured drink.", image:"https://images.unsplash.com/photo-1622597467836-f3285f2131b8?auto=format&fit=crop&w=700&q=80"}
+    ];
+
+    let cart = {};
+    let authMode = "login";
+
+    // DISPLAY FOOD ITEMS
+    function displayFood(category = "All") {
+        const grid = document.getElementById("foodGrid");
+        const items = category === "All"
+            ? foodItems
+            : foodItems.filter(food => food.category === category);
+
+        grid.innerHTML = items.map(food => `
+            <div class="col-12 col-sm-6 col-lg-3">
+                <div class="food-card">
+                    <img src="${food.image}" alt="${food.name}" loading="lazy"
+                         onerror="this.onerror=null;this.src='https://placehold.co/600x400/222222/ffffff?text=MR+Food+Zone'">
+                    <div class="food-card-body">
+                        <span class="badge text-bg-warning mb-2">${food.category}</span>
+                        <h5 class="fw-bold">${food.name}</h5>
+                        <p class="food-description">${food.description}</p>
+                        <div class="d-flex justify-content-between align-items-center gap-2">
+                            <span class="price">₹${food.price}</span>
+                            <button class="btn btn-orange btn-sm" onclick="addToCart(${food.id})">
+                                + Add
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        `).join("");
+    }
+
+    // CATEGORY FILTER
+    function filterFood(category, button) {
+        displayFood(category);
+
+        document.querySelectorAll(".category-btn").forEach(btn => {
+            btn.classList.remove("active");
+        });
+
+        button.classList.add("active");
+    }
+
+    // ADD ITEM
+    function addToCart(id) {
+        cart[id] = (cart[id] || 0) + 1;
+        updateCart();
+    }
+
+    // CHANGE QUANTITY
+    function changeQuantity(id, amount) {
+        if (!cart[id]) return;
+
+        cart[id] += amount;
+
+        if (cart[id] <= 0) delete cart[id];
+
+        updateCart();
+    }
+
+    // REMOVE ITEM
+    function removeFromCart(id) {
+        delete cart[id];
+        updateCart();
+    }
+
+    // CART AND TOTAL CALCULATION
+    function updateCart() {
+        const cartItems = document.getElementById("cartItems");
+        const ids = Object.keys(cart);
+
+        let subtotal = 0;
+        let count = 0;
+
+        if (ids.length === 0) {
+            cartItems.innerHTML = '<p class="text-secondary">Your cart is empty. Add something delicious!</p>';
+        } else {
+            cartItems.innerHTML = ids.map(id => {
+                const food = foodItems.find(item => item.id === Number(id));
+                const quantity = cart[id];
+                const amount = food.price * quantity;
+
+                subtotal += amount;
+                count += quantity;
+
+                return `
+                    <div class="cart-row">
+                        <div>
+                            <strong>${food.name}</strong>
+                            <div class="text-secondary small">₹${food.price} each</div>
+                            <button class="remove-btn" onclick="removeFromCart(${food.id})">Remove</button>
+                        </div>
+                        <div class="text-end">
+                            <div class="d-flex align-items-center gap-2 mb-2">
+                                <button class="quantity-btn" onclick="changeQuantity(${food.id}, -1)" aria-label="Decrease quantity">−</button>
+                                <span>${quantity}</span>
+                                <button class="quantity-btn" onclick="changeQuantity(${food.id}, 1)" aria-label="Increase quantity">+</button>
+                            </div>
+                            <strong>₹${amount.toFixed(2)}</strong>
+                        </div>
+                    </div>
+                `;
+            }).join("");
+        }
+
+        const discount = subtotal * 0.30;
+        const total = subtotal - discount;
+
+        document.getElementById("cartCount").textContent = count;
+        document.getElementById("subtotal").textContent = "₹" + subtotal.toFixed(2);
+        document.getElementById("discount").textContent = "−₹" + discount.toFixed(2);
+        document.getElementById("grandTotal").textContent = "₹" + total.toFixed(2);
+    }
+
+    // DELIVERY OR DINE-IN
+    document.getElementById("orderType").addEventListener("change", function () {
+        const addressGroup = document.getElementById("addressGroup");
+        const address = document.getElementById("customerAddress");
+
+        if (this.value === "Dine-in") {
+            addressGroup.style.display = "none";
+            address.required = false;
+        } else {
+            addressGroup.style.display = "block";
+            address.required = true;
+        }
+    });
+
+    // ORDER MESSAGE
+    function showOrderMessage(text, success) {
+        const box = document.getElementById("orderMessage");
+        box.textContent = text;
+        box.style.color = success ? "#9ff0b3" : "#ff9999";
+    }
+
+    // PLACE DEMO ORDER
+    document.getElementById("orderForm").addEventListener("submit", function (event) {
+        event.preventDefault();
+
+        if (Object.keys(cart).length === 0) {
+            showOrderMessage("Please add food items to your cart first.", false);
+            return;
+        }
+
+        const name = document.getElementById("customerName").value.trim();
+        const type = document.getElementById("orderType").value;
+        const address = document.getElementById("customerAddress").value.trim();
+        const payment = document.getElementById("paymentType").value;
+        const total = document.getElementById("grandTotal").textContent;
+
+        if (type === "Home Delivery" && !address) {
+            showOrderMessage("Please enter your delivery address.", false);
+            return;
+        }
+
+        alert(
+            "Thank you, " + name + "!\n\n" +
+            "Demo order created.\n" +
+            "Order type: " + type + "\n" +
+            (type === "Home Delivery" ? "Address: " + address + "\n" : "") +
+            "Payment: " + payment + "\n" +
+            "Total after discount: " + total + "\n\n" +
+            "This is a student demonstration. No real order or payment was processed."
+        );
+
+        cart = {};
+        updateCart();
+        this.reset();
+
+        document.getElementById("addressGroup").style.display = "block";
+        document.getElementById("customerAddress").required = true;
+
+        showOrderMessage("Demo order completed successfully!", true);
+    });
+
+    // LOGIN / REGISTER
+    function setAuthMode(mode) {
+        authMode = mode;
+
+        const register = mode === "register";
+
+        document.getElementById("authTitle").textContent =
+            register ? "Create Your Account" : "Welcome Back!";
+
+        document.getElementById("authSubmit").textContent =
+            register ? "Register" : "Login";
+
+        document.getElementById("authNameGroup").style.display =
+            register ? "block" : "none";
+
+        document.getElementById("authName").required = register;
+        document.getElementById("authMessage").textContent = "";
+    }
+
+    document.getElementById("authForm").addEventListener("submit", function (event) {
+        event.preventDefault();
+
+        const name = document.getElementById("authName").value.trim();
+        const email = document.getElementById("authEmail").value.trim().toLowerCase();
+        const password = document.getElementById("authPassword").value;
+        const message = document.getElementById("authMessage");
+
+        // Front-end demo only. This is not secure authentication.
+        let users = {};
+
+        try {
+            users = JSON.parse(localStorage.getItem("mrFoodZoneUsers") || "{}");
+        } catch (error) {
+            users = {};
+        }
+
+        if (authMode === "register") {
+            if (users[email]) {
+                message.textContent = "An account with this email already exists.";
+                message.style.color = "#ff9999";
+                return;
+            }
+
+            users[email] = { name: name, password: password };
+
+            try {
+                localStorage.setItem("mrFoodZoneUsers", JSON.stringify(users));
+            } catch (error) {
+                message.textContent = "Browser storage is unavailable.";
+                message.style.color = "#ff9999";
+                return;
+            }
+
+            setAuthMode("login");
+            document.getElementById("authEmail").value = email;
+            document.getElementById("authPassword").value = "";
+            message.textContent = "Registration successful! Please log in.";
+            message.style.color = "#9ff0b3";
+
+        } else {
+            if (users[email] && users[email].password === password) {
+                message.textContent = "Welcome, " + users[email].name + "! Demo login successful.";
+                message.style.color = "#9ff0b3";
+            } else {
+                message.textContent = "Incorrect details or account not found. Register first if needed.";
+                message.style.color = "#ff9999";
+            }
+        }
+    });
+
+    // CURRENT YEAR AND INITIAL DISPLAY
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    displayFood();
+    updateCart();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,87 @@
+body{
+    margin:0;
+    font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color:lightpink;
+}
+
+header{
+    background-color:indianred;
+    color:white;
+    padding: 20px;
+    text-align: center;
+}
+
+nav{
+    background-color:mediumvioletred;
+    padding: 15px;
+    text-align:center;
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+    margin:auto;
+    font-weight:bold;
+}
+#home{
+    background-color:rgb(213, 230, 85);
+    padding:10px;
+}
+.heading{
+    text-align:center;
+    color:rgb(4, 45, 70);
+}
+
+.container{
+    display:flex;
+    justify-content:center;
+    flex-wrap: wrap;
+    gap:20px;
+    padding:20px;
+}
+
+.flower{
+    background-color: rgb(8, 80, 83);
+    width:220px;
+    padding:15px;
+    text-align:center;
+    border-radius: 10px;
+    box-shadow: 0 0 10px pink;
+}
+
+.flower img{
+    width:200px;
+    height:180px;
+    object-fit:cover;
+    border-radius:10px;
+}
+.flower h3{
+    color:rgb(194, 132, 225);
+}
+
+button{
+    background-color:midnightblue;
+    color:white;
+    border:none;
+    padding:10px;
+    border-radius:5px;
+     cursor:pointer;
+}
+
+button:hover{
+    background-color:rgb(43, 9, 43)
+}
+#cart {
+    background-color:coral;
+    text-align:center;
+    padding:20px;
+    margin-top:20px;
+    border-radius:10px;
+}
+
+footer{
+    background-color:orange;
+    color:white;
+    text-align:center;
+    padding:15px;
+}

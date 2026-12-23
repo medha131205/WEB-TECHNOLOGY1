@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Task tool</title>
+  <link rel="stylesheet" href="style7.css" />
+  
+</head>
+<body>
+  <h1>Task Manager</h1>
+
+  <input type="text" id="taskInput" placeholder="Enter a task-----" />
+  <select id="prioritySelect">
+    <option value="high">High</option>
+    <option value="medium">Medium</option>
+    <option value="low">Low</option>
+  </select>
+  <button type="button" id="addTaskBtn">Add Task</button>
+
+  <p id="messageArea"></p>
+  <p>Pending tasks: <span id="pendingCount">0</span></p>
+
+  <ul id="taskList"></ul>
+  <button type="button" id="delete">DELETE</button>
+  <script src="script10.js" defer></script>
+</body>
+</html>

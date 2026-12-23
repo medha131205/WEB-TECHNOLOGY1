@@ -1,0 +1,470 @@
+```css
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #340634;
+    color: #efe4e4;
+}
+
+
+/* ================= NAVBAR ================= */
+
+header {
+    background-color: #000507;
+    color: rgb(153, 211, 239);
+
+    padding: 15px 7%;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 22px;
+    font-weight: bold;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+
+    margin-left: 25px;
+
+    font-size: 15px;
+}
+
+nav a:hover {
+    color: #ffd166;
+}
+
+
+/* ================= HERO ================= */
+
+.hero {
+    height: 450px;
+
+    background-image:
+        linear-gradient(
+            rgba(0, 0, 0, 0.45),
+            rgba(0, 0, 0, 0.45)
+        ),
+        url("images/hero.jpg");
+
+    background-size: cover;
+    background-position: center;
+
+    display: flex;
+    align-items: center;
+
+    padding-left: 8%;
+
+    color: rgb(243, 159, 216);
+}
+
+.hero-text {
+    max-width: 500px;
+}
+
+.hero h1 {
+    font-size: 48px;
+
+    margin-bottom: 15px;
+}
+
+.hero p {
+    font-size: 18px;
+
+    margin-bottom: 25px;
+}
+
+.hero button {
+    background-color: #f1adaf;
+
+    border: none;
+
+    padding: 12px 25px;
+
+    border-radius: 5px;
+
+    cursor: pointer;
+
+    font-weight: bold;
+}
+
+.hero button:hover {
+    background-color: #e5d3ac;
+}
+
+
+/* ================= OFFER ================= */
+
+.offer {
+    background-color: #f2c586;
+
+    text-align: center;
+
+    padding: 18px;
+
+    color: #5155dc;
+}
+
+.offer h3 {
+    margin-bottom: 5px;
+}
+
+
+/* ================= GENERAL SECTION ================= */
+
+section {
+    padding: 60px 7%;
+
+    text-align: center;
+}
+
+section h2 {
+    color: #0f415d;
+
+    font-size: 30px;
+
+    margin-bottom: 8px;
+}
+
+.subtitle {
+    color: #f8f5f4;
+
+    margin-bottom: 30px;
+}
+
+
+/* ================= DESTINATIONS ================= */
+
+.destination-container {
+    display: flex;
+
+    justify-content: center;
+
+    gap: 20px;
+
+    flex-wrap: wrap;
+}
+
+.destination-card {
+    background-color: rgb(148, 233, 219);
+
+    width: 230px;
+
+    border-radius: 10px;
+
+    overflow: hidden;
+
+    box-shadow: 0 3px 10px #140404;
+
+    transition: 0.3s;
+}
+
+.destination-card:hover {
+    transform: translateY(-5px);
+}
+
+.destination-card img {
+    width: 100%;
+
+    height: 150px;
+
+    object-fit: cover;
+}
+
+.destination-card h3 {
+    color: #3e36ae;
+
+    margin: 12px 0 5px;
+}
+
+.destination-card p {
+    color: #666666;
+
+    padding-bottom: 15px;
+}
+
+
+/* ================= PACKAGES ================= */
+
+.packages {
+    background-color: #efbfc3;
+}
+
+.load-button {
+    background-color: #785ae4;
+
+    color: rgb(255, 253, 253);
+
+    border: none;
+
+    padding: 12px 25px;
+
+    border-radius: 5px;
+
+    cursor: pointer;
+
+    margin-bottom: 20px;
+}
+
+.load-button:hover {
+    background-color: #21306e;
+}
+
+#loading {
+    color: #be3ff0;
+
+    margin-bottom: 20px;
+}
+
+#packageContainer {
+    display: flex;
+
+    justify-content: center;
+
+    gap: 20px;
+
+    flex-wrap: wrap;
+}
+
+.package {
+    background-color: rgb(185, 141, 188);
+
+    width: 240px;
+
+    border-radius: 10px;
+
+    overflow: hidden;
+
+    box-shadow: 0 3px 10px #270325;
+
+    text-align: left;
+}
+
+.package img {
+    width: 100%;
+
+    height: 150px;
+
+    object-fit: cover;
+}
+
+.package-content {
+    padding: 15px;
+}
+
+.package h3 {
+    color: #0077b6;
+
+    margin-bottom: 8px;
+}
+
+.package p {
+    color: #666;
+
+    margin: 7px 0;
+
+    font-size: 14px;
+}
+
+.package .price {
+    color: #222;
+
+    font-size: 20px;
+
+    font-weight: bold;
+}
+
+.package button {
+    width: 100%;
+
+    margin-top: 10px;
+
+    padding: 9px;
+
+    border: none;
+
+    background-color: #d01786;
+
+    color: white;
+
+    border-radius: 5px;
+
+    cursor: pointer;
+}
+
+
+/* ================= PREFERENCES ================= */
+
+.preferences {
+    background-color: rgb(116, 45, 84);
+}
+
+.preference-box {
+    max-width: 500px;
+
+    margin: auto;
+
+    padding: 25px;
+
+    background-color: #ef98df;
+
+    border-radius: 10px;
+
+    box-shadow: 0 2px 8px #f61414;
+}
+
+.preference-box label {
+    display: block;
+
+    text-align: left;
+
+    margin-top: 10px;
+
+    margin-bottom: 5px;
+
+    font-weight: bold;
+}
+
+.preference-box select {
+    width: 100%;
+
+    padding: 10px;
+
+    border: 1px solid #ccc;
+
+    border-radius: 5px;
+}
+
+.preference-box button {
+    margin-top: 20px;
+
+    padding: 10px 25px;
+
+    background-color: #ebef71;
+
+    color: rgb(11, 11, 11);
+
+    border: none;
+
+    border-radius: 5px;
+
+    cursor: pointer;
+}
+
+#savedMessage {
+    color: rgb(101, 160, 182);
+
+    margin-top: 12px;
+}
+
+
+/* ================= SESSION ================= */
+
+.session {
+    background-color: #a7ffab;
+
+    text-align: center;
+
+    padding: 12px;
+
+    color: #4f89ad;
+}
+
+
+/* ================= FOOTER ================= */
+
+footer {
+    background-color: #2c6884;
+
+    color: white;
+
+    text-align: center;
+
+    padding: 25px;
+}
+
+footer h3 {
+    margin-bottom: 8px;
+}
+
+footer p {
+    margin-top: 5px;
+
+    font-size: 14px;
+}
+
+
+/* ================= DARK THEME ================= */
+
+.dark-theme {
+    background-color: #030c53;
+
+    color: rgb(231, 231, 236);
+}
+
+.dark-theme .destination-card,
+.dark-theme .package,
+.dark-theme .preference-box {
+    background-color: #ebeaea;
+
+    color: rgb(209, 160, 242);
+}
+
+.dark-theme .destination-card p,
+.dark-theme .package p {
+    color: #ec46ea;
+}
+
+
+/* ================= RESPONSIVE ================= */
+
+@media (max-width: 700px) {
+
+    header {
+        flex-direction: column;
+
+        gap: 15px;
+    }
+
+    nav a {
+        margin: 0 8px;
+    }
+
+    .hero {
+        height: 400px;
+
+        padding: 30px;
+    }
+
+    .hero h1 {
+        font-size: 38px;
+    }
+
+    .destination-container,
+    #packageContainer {
+        flex-direction: column;
+
+        align-items: center;
+    }
+
+    .destination-card,
+    .package {
+        width: 90%;
+
+        max-width: 300px;
+    }
+}
+```

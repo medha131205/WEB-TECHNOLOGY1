@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Sunshine Travels</title>
+
+    <link rel="stylesheet" href="style3.css">
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+
+    <header>
+
+        <div class="logo">
+            ☀ Sunshine Travels
+        </div>
+
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#destinations">Destinations</a>
+            <a href="#packages">Packages</a>
+            <a href="#preferences">Preferences</a>
+        </nav>
+
+    </header>
+
+
+    <!-- Home Section -->
+
+    <section id="home" class="hero">
+
+        <div class="hero-text">
+
+            <h1>Explore The World</h1>
+
+            <p>
+                Travel to beautiful places and
+                create unforgettable memories.
+            </p>
+
+            <button onclick="goToPackages()">
+                View Packages
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- Promotional Message -->
+
+    <div class="offer">
+
+        <h3 id="offer">
+            Welcome to Sunshine Travels!
+        </h3>
+
+        <p id="timerMessage">
+            Special offers are coming...
+        </p>
+
+    </div>
+
+
+    <!-- Destinations -->
+
+    <section id="destinations">
+
+        <h2>Popular Destinations</h2>
+
+        <p class="subtitle">
+            Explore our favourite travel destinations
+        </p>
+
+
+        <div class="destination-container">
+
+            <div class="destination-card">
+
+                <img src="C:\Users\MEDHA\OneDrive\PRACTICALS wtfff\Screenshot (41).png" alt="Goa">
+
+                <h3>Goa</h3>
+
+                <p>Beaches and nightlife</p>
+
+            </div>
+
+
+            <div class="destination-card">
+
+                <img src="C:\Users\MEDHA\OneDrive\PRACTICALS wtfff\Screenshot (42).png" alt="Manali">
+
+                <h3>Manali</h3>
+
+                <p>Mountains and snow</p>
+
+            </div>
+
+
+            <div class="destination-card">
+
+                <img src="C:\Users\MEDHA\OneDrive\PRACTICALS wtfff\Screenshot (43).png" alt="Dubai">
+
+                <h3>Dubai</h3>
+
+                <p>Luxury and adventure</p>
+
+            </div>
+
+
+            <div class="destination-card">
+
+                <img src="C:\Users\MEDHA\OneDrive\PRACTICALS wtfff\Screenshot (44).png" alt="Paris">
+
+                <h3>Paris</h3>
+
+                <p>Romance and culture</p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- Tour Packages -->
+
+    <section id="packages" class="packages">
+
+        <h2>Our Tour Packages</h2>
+
+        <p class="subtitle">
+            Choose the package that suits you
+        </p>
+
+        <button class="load-button" onclick="loadpackages()">
+            Load Tour Packages
+        </button>
+
+        <p id="loading"></p>
+
+        <div id="packageContainer">
+
+        </div>
+
+    </section>
+
+
+    <!-- Preferences -->
+
+    <section id="preferences" class="preferences">
+
+        <h2>My Preferences</h2>
+
+        <div class="preference-box">
+
+            <label>Select Destination:</label>
+
+            <select id="destination">
+
+                <option value="">Select</option>
+
+                <option value="Goa">Goa</option>
+
+                <option value="Manali">Manali</option>
+
+                <option value="Dubai">Dubai</option>
+
+                <option value="Paris">Paris</option>
+
+            </select>
+
+
+            <label>Select Theme:</label>
+
+            <select id="theme">
+
+                <option value="light">Light</option>
+
+                <option value="dark">Dark</option>
+
+            </select>
+
+
+            <button onclick="savePreferences()">
+                Save Preferences
+            </button>
+
+            <p id="savedMessage"></p>
+
+        </div>
+
+    </section>
+
+
+    <!-- Session Information -->
+
+    <div class="session">
+
+        <p id="sessionInfo"></p>
+
+    </div>
+
+
+    <!-- Footer -->
+
+    <footer>
+
+        <h3>☀ Sunshine Travels</h3>
+
+        <p>
+            Explore • Travel • Enjoy
+        </p>
+
+        <p>
+            © 2026 Sunshine Travels Pvt. Ltd.
+        </p>
+
+    </footer>
+
+
+    <script src="script3.js"></script>
+
+</body>
+
+</html>
+
